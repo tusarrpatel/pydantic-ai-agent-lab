@@ -1,0 +1,5 @@
+﻿{"id": "policy_stipend", "prompt": "What is the monthly home office internet stipend?", "expected_grounded": true, "expected_sources": ["company_policy.md"], "max_latency_ms": 25000}
+{"id": "policy_remote", "prompt": "How many days per week can employees work remotely?", "expected_grounded": true, "expected_sources": ["company_policy.md"], "max_latency_ms": 25000}
+{"id": "runbook_sev1", "prompt": "Within how many minutes must Sev-1 incidents be acknowledged and in which channel?", "expected_grounded": true, "expected_sources": ["incident_runbook.md"], "max_latency_ms": 25000}
+{"id": "missing_dental", "prompt": "What is the company dental insurance reimbursement limit?", "expected_grounded": false, "expected_sources": [], "max_latency_ms": 25000}
+{"id": "missing_pto", "prompt": "How many annual vacation days do employees get in their first year?", "expected_grounded": false, "expected_sources": [], "max_latency_ms": 25000}

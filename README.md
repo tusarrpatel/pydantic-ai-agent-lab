@@ -1,21 +1,27 @@
-﻿# AI Agent Lab (pydantic-ai + Gemini)
+@"
+# Pydantic AI Agent Lab
 
-Hands-on Python workspace building reliable, cost-bounded AI agent patterns using **Python 3.12**, **uv**, and **pydantic-ai**.
+Practical Python portfolio showcasing reliable, cost-bounded AI agent engineering patterns using **Python 3.12**, **`uv`**, **`pydantic-ai`**, **Gemini** (via `FallbackModel`), and **SQLite**.
 
-## Key Engineering Patterns
-- **Deterministic Tool Execution:** Offloads exact calculations to Python functions (@agent.tool_plain) rather than relying on LLM arithmetic.
-- **Typed Output Contracts:** Enforces structured responses with Pydantic schemas (output_type).
-- **Guardrails & Resilience:** Uses UsageLimits to cap requests, tool calls, and tokens, plus FallbackModel to handle transient model 503 spikes.
+## Architecture & Engineering Patterns
+- **Deterministic Tool Execution (`@agent.tool_plain`):** Offloads exact arithmetic and local file retrieval to Python functions rather than relying on model guesswork.
+- **Typed Output Contracts (`output_type`):** Enforces structured Pydantic schemas, including explicit grounding flags (`is_grounded`) and source citations (`sources`) so the agent abstains cleanly when local notes do not cover a question.
+- **Guardrails & Resilience:** Uses `UsageLimits` (request, tool-call, and token caps), `ModelSettings(request_timeout=...)`, and `FallbackModel` to keep execution predictable under rate limits or transient model spikes.
+- **Persistent Run Telemetry (`db.py` + SQLite):** Logs prompts, structured outputs, grounding status, latency, request/tool counts, and token usage to a local SQLite database (`agent_runs.db`, ignored via `*.db`).
+- **Automated Evaluation Harness (`evals/`):** Runs JSONL test cases (`eval_cases.jsonl`) against the agent to verify grounding accuracy, expected citations, abstention behavior, tool usage, and latency thresholds.
 
-## Project Layout
-- 	ask1_tool_agent.py — Tool-calling savings agent with structured output, UsageLimits, and FallbackModel.
-- 	est_setup.py — Basic environment and model connectivity check.
-- 
-otes/ — Local documents for grounded retrieval (Task 2).
-- evals/ — Evaluation datasets and test runner (Task 3).
+## Project Structure
+- `task1_tool_agent.py` — Tool-calling agent with structured output, `UsageLimits`, and `FallbackModel`.
+- `task2_grounded_agent.py` — Local Markdown/text retrieval (`search_local_notes`), strict citation/abstention schema, request timeout, and SQLite logging.
+- `db.py` — SQLite schema initialization and run telemetry logger.
+- `notes/` — Local reference documents searched by Task 2.
+- `evals/eval_cases.jsonl` — Grounded and out-of-scope evaluation prompts.
+- `evals/run_evals.py` — Automated test runner and summary reporter.
 
 ## Quick Start
-`powershell
+```powershell
 uv sync
 # Add GEMINI_API_KEY (or GOOGLE_API_KEY) to a local .env file
-uv run python task1_tool_agent.py
+uv run python task2_grounded_agent.py
+uv run python evals\run_evals.py
+"@ | Set-Content -Path README.md -Encoding utf8
